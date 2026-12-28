@@ -2,6 +2,8 @@ const express=require('express')
 
 const app=express();
 
+app.use(express.json())
+
 const Student=[
   {
     "id": 1,
@@ -41,8 +43,12 @@ app.post('/student',(req,res)=>{
         "name":req.body.name,
         "dept":req.body.dept,
         "age":req.body.age
-        }
+    }
+    Student.push(student);
+    res.send(Student);
 })
+
+app.put('/student/:studId')
 
 
 app.listen(3000,()=>{
