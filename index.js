@@ -2,7 +2,7 @@ const express=require('express')
 
 const app=express();
 
-const student=[
+const Student=[
   {
     "id": 1,
     "name": "Subha",
@@ -24,7 +24,24 @@ const student=[
 ]
 
 app.get('/student',(req,res)=>{
-    res.send(student);
+    res.send(Student);
+})
+
+app.get('/student/:studId',(req,res)=>{
+    let stud=Student.find(student=>student.id==req.params.studId);
+    if(!stud){
+       return res.status(404).send("Student Not Found");
+    } 
+    res.send(stud)
+})
+
+app.post('/student',(req,res)=>{
+    const student={
+        "id":Student.length+1,
+        "name":req.body.name,
+        "dept":req.body.dept,
+        "age":req.body.age
+        }
 })
 
 
