@@ -86,7 +86,6 @@ app.delete('/student/:id',(req,res)=>{
     }
     const deleteStud=Student.splice(stud,1);
     res.send("Deleted Successfully")
-    res.send(Student)
 })
 
 app.listen(3000,()=>{
