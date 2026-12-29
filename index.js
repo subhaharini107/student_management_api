@@ -8,7 +8,7 @@ const Student=[
   {
     "id": 1,
     "name": "Subha",
-    "department": "CSE",
+    "dept": "CSE",
     "age": 22
   },
   {
@@ -35,7 +35,7 @@ app.get('/student',(req,res)=>{
 })
 
 app.get('/student/:studId',(req,res)=>{
-    let stud=Student.find(student=>student.id==req.params.studId);
+    let stud=Student.find(student=>student.id===Number(req.params.studId));
     if(!stud){
        return res.status(404).send("Student Not Found");
     } 
@@ -54,7 +54,7 @@ app.post('/student',(req,res)=>{
 })
 
 app.put('/student/:studId',(req,res)=>{
-    let stud=Student.findIndex(student=>student.id==req.params.studId);
+    let stud=Student.findIndex(student=>student.id===Number(req.params.studId));
     if(stud===-1){
        return res.status(404).send("Student Not Found");
     }
@@ -68,7 +68,7 @@ app.put('/student/:studId',(req,res)=>{
 })
 
 app.patch('/student/:studId',(req,res)=>{
-    let stud=Student.findIndex(student=>student.id==req.params.studId);
+    let stud=Student.findIndex(student=>student.id===Number(req.params.studId));
     if(stud===-1){
        return res.status(404).send("Student Not Found");
     }
@@ -80,7 +80,7 @@ app.patch('/student/:studId',(req,res)=>{
      res.send(Student[stud])
 })
 app.delete('/student/:id',(req,res)=>{
-    const stud=Student.findIndex(student=>student.id==req.params.id);
+    const stud=Student.findIndex(student=>student.id===Number(req.params.studId));
     if(stud===-1){
         return res.status(404).send("Student not found");
     }
