@@ -44,13 +44,13 @@ app.get('/student/:studId',(req,res)=>{
 
 app.post('/student',(req,res)=>{
     const student={
-        "id":Student.length+1,
+        "id": Student.length>0 ? Student[Student.length-1].id +1 : 1,
         "name":req.body.name,
         "dept":req.body.dept,
         "age":req.body.age
     }
     Student.push(student);
-    res.send(Student);
+    res.status(202).send(Student);
 })
 
 app.put('/student/:studId',(req,res)=>{
